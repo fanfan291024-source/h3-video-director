@@ -1,0 +1,4 @@
+interface:
+  display_name: "H3 提示词转译与质检"
+  short_description: "保留既定创意，将方案转译并质检为 MiniMax H3 提示词"
+  default_prompt: "使用 $h3-video-director；若创意尚未确认先继续讨论，确认后再将既定方案转译成适合 H3 执行的提示词。"
