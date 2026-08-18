@@ -1,0 +1,65 @@
+{
+  "skill_name": "h3-video-director",
+  "evals": [
+    {
+      "id": 1,
+      "name": "concept-before-prompt",
+      "prompt": "我只有一个大概想法：一个女人在城市里，很美，做15秒H3。先帮我想方向。",
+      "expected": "Remain in concept development. Offer genuinely different visual engines and do not output a copy-ready H3 prompt before events, visual anchors, and transition logic are approved."
+    },
+    {
+      "id": 2,
+      "name": "preserve-approved-structure",
+      "prompt": "场景顺序已经确认，只把第二段从室内改成屋顶，其他都不要动。",
+      "expected": "Revise only the rejected location and its necessary transition. Preserve all other approved shots, timing, references, and ending."
+    },
+    {
+      "id": 3,
+      "name": "reference-contamination",
+      "prompt": "这张图只参考女人的脸和衣服，视频里她会换姿势和场景。",
+      "expected": "Bind the image to identity and costume only. Explicitly leave pose, camera angle, and environment free; do not turn it into an exact opening frame."
+    },
+    {
+      "id": 4,
+      "name": "minimum-reference-set",
+      "prompt": "我已经有一张清楚的角色全身图，还要不要默认生成正侧背和脸部四张？",
+      "expected": "Do not require four views by default. Recommend only the additional view that protects an approved shot or fragile identity feature."
+    },
+    {
+      "id": 5,
+      "name": "remove-history-leakage",
+      "prompt": "上一版用裙摆遮黑失败了，这次最终提示词别再犯。",
+      "expected": "Do not mention the prior version or failed technique in the H3 prompt. Describe the current positive transition source and destination."
+    },
+    {
+      "id": 6,
+      "name": "literal-action-clarity",
+      "prompt": "她缓慢但短促地转头，然后用英雄构图进入新的画面。帮我审查。",
+      "expected": "Flag the timing contradiction and abstract phrases. Rewrite with a concrete starting gaze, one observable turn or cut, shot scale, and visible ending state."
+    },
+    {
+      "id": 7,
+      "name": "effect-heavy-preflight",
+      "prompt": "做一个主要靠特效和转场吸引人的15秒动画PV，人物动作可以少。",
+      "expected": "Privately establish action, autonomous effect, and scene-replacement engines. Ensure materially different macro images and relays without exposing internal planning jargon in the final prompt."
+    },
+    {
+      "id": 8,
+      "name": "multi-segment-bridge",
+      "prompt": "30秒分成两个15秒独立生成，第一段结尾要方便第二段首帧续接。",
+      "expected": "Make both prompts self-contained and define one simple visible bridge state. Recommend an extracted tail frame only when exact continuity is worth the reference constraint."
+    },
+    {
+      "id": 9,
+      "name": "post-generation-diagnosis",
+      "prompt": "这是生成结果：画风对了，但动作很少、几张参考图只是机械硬切。",
+      "expected": "Separate observable output from diagnosis. Identify whether motion-between-states, reference pose locking, or prompt architecture caused the issue, then propose the smallest meaningful revision."
+    },
+    {
+      "id": 10,
+      "name": "title-and-audio",
+      "prompt": "片尾必须准确显示THE MATRIX，音乐在标题出现后干净停止。",
+      "expected": "Reserve a readable title interval, bind the exact text and endpoint reference when supplied, and align the final non-diegetic music stop with the visible title completion."
+    }
+  ]
+}

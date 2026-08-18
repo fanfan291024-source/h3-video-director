@@ -35,6 +35,12 @@ Read [official-prompting-method.md](references/official-prompting-method.md) bef
 
 Detail is mode-dependent. Text-only generation needs enough concrete visual information to establish the world. Multi-reference generation should spend more words assigning reference roles and describing motion between states, not redescribing every visible detail in the uploaded images. Complex animation may still be detailed, but its detail must be organized into readable shot blocks rather than duplicated across several sections.
 
+## Preserve project state without replaying the conversation
+
+For a long-running, multi-segment, reference-heavy, or repeatedly tested project, read and apply [project-ledger.md](references/project-ledger.md). Keep one lightweight project-owned ledger containing only the current approved state, reference map, segment bridges, generation results, open decisions, and next action.
+
+Update the ledger after an approval or generation review. Replace superseded decisions instead of storing a transcript. Keep rejected decisions project-local and never copy them into a future H3 prompt. On context compaction or task resumption, read the ledger before searching older conversation.
+
 ## Select the task mode
 
 - **Ideate:** Offer three genuinely different directing engines and explain what generates visual change in each.
@@ -68,6 +74,8 @@ Before writing the creative prompt, identify whether the task is text-only, firs
 Use the input mode to decide what must be explicit. Do not force image-binding syntax into text-only prompts, and do not treat a supplied image as general inspiration when it is meant to define an exact endpoint. For ordinary consumer-interface prompting, prefer readable natural-language sections. Use structured field names or parser tags only when the workflow supports them or the user asks for an API-style prompt.
 
 For Hailuo's consumer all-reference interface, use `@图片1`, `@图片2`, and so on. Assign each image one or more explicit roles such as character identity, object design, scene, style, composition, action, camera, storyboard, opening frame, or ending frame. A reference list is not automatically a chronological keyframe sequence. Bind an image to a timestamp only when exact temporal placement is genuinely required.
+
+Read [reference-planning.md](references/reference-planning.md) when deciding how many references to generate or upload. Use the minimum sufficient reference set: every extra asset must protect a fact not already protected by another asset or by clear text. Do not generate mandatory front, side, back, and face views unless the approved shots genuinely need them.
 
 ## Choose a directing mode
 
@@ -239,6 +247,10 @@ Use [prompt-template.md](references/prompt-template.md), keeping only sections r
 Default final delivery to the official three-part contract. Keep project analysis, progression chains, density engines, and diagnostic notes outside the copy-ready prompt unless a specific item materially changes H3's execution.
 
 Then read and apply [validation-checklist.md](references/validation-checklist.md). Correct detected conflicts before delivery. Lead audits with a verdict and rank issues by their expected effect on generation.
+
+When a copy-ready prompt is saved as a text file, optionally run `scripts/validate_h3_prompt.py` as a deterministic preflight. Supply the target duration, exact title, and canonical subject name when relevant. Treat its warnings as review leads rather than creative truth; the script supplements the semantic validation checklist and does not replace visual judgment.
+
+Use `evals/prompt-quality-evals.json` for forward-testing major skill revisions. The evals target concept readiness, reference contamination, history leakage, literal action clarity, effect-heavy structure, multi-segment bridges, post-generation diagnosis, title timing, and audio alignment.
 
 For effect-heavy work, every applicable hard delivery gate in [effect-engine.md](references/effect-engine.md) must pass before output. When auditing a generated video, use its post-generation frame audit rather than judging only from a few memorable frames.
 
